@@ -1,0 +1,465 @@
+/* ============================================================
+   jQuery Interactive Tutorial — styles.css
+   Aesthetic: editorial monospace / developer notebook
+   Palette: off-white bg, near-black text, warm amber accent
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg:          #f5f2ee;        /* warm off-white background */
+  --surface:     #ffffff;        /* card surface */
+  --border:      #ddd8d0;        /* subtle warm border */
+  --text:        #1a1714;        /* near-black body text */
+  --text-muted:  #6b6560;        /* muted secondary text */
+  --accent:      #d4620a;        /* warm amber/orange accent */
+  --accent-lt:   #fdf0e6;        /* light accent tint */
+  --danger:      #c0392b;        /* red for stop/clear actions */
+  --success:     #1e7e52;        /* green for positive outputs */
+  --code-bg:     #1a1714;        /* dark code background */
+  --code-text:   #f5d6b0;        /* warm code text */
+  --radius:      6px;
+  --shadow:      0 2px 12px rgba(0,0,0,0.07);
+  --font-body:   'Syne', sans-serif;
+  --font-mono:   'JetBrains Mono', monospace;
+  --transition:  0.2s ease;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background-color: var(--text);
+  color: var(--bg);
+  padding: 4rem 2rem 3.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle grid texture on header */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.header-inner { position: relative; max-width: 720px; margin: 0 auto; }
+
+.header-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.site-header h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.site-header h1 .accent { color: var(--accent); }
+
+.header-sub {
+  font-size: 1rem;
+  color: rgba(245,242,238,0.65);
+  margin-bottom: 2rem;
+}
+
+/* Table of contents nav */
+.toc {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.toc a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--bg);
+  text-decoration: none;
+  border: 1px solid rgba(245,242,238,0.25);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  transition: all var(--transition);
+}
+
+.toc a:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Main layout ---------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* ---------- Section ---------- */
+.section {
+  margin-bottom: 5rem;
+  position: relative;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: -1.5rem;
+  user-select: none;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background-color: var(--accent);
+  margin-top: 0.5rem;
+}
+
+.section-intro {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Methods Grid ---------- */
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- Method Card ---------- */
+.method-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: box-shadow var(--transition), transform var(--transition);
+  overflow: hidden;
+}
+
+.method-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.11);
+  transform: translateY(-2px);
+}
+
+/* Card header strip */
+.method-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1.25rem;
+  background-color: var(--text);
+  gap: 0.5rem;
+}
+
+.method-name {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--code-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.method-type {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: var(--accent);
+  color: #fff;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Syntax block */
+.method-syntax {
+  background-color: var(--code-bg);
+  padding: 0.7rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.method-syntax code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #a8d8a8;        /* soft green for syntax */
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+  text-overflow: ellipsis;
+}
+
+/* Description */
+.method-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  padding: 1rem 1.25rem 0.75rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.method-desc code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background-color: var(--accent-lt);
+  color: var(--accent);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+/* Demo Area */
+.demo-area {
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  background-color: #faf9f7;
+}
+
+/* Demo box (the animated element) */
+.demo-box {
+  background-color: var(--accent-lt);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s;
+  cursor: default;
+  user-select: none;
+}
+
+.demo-box.clickable { cursor: pointer; }
+.demo-box.clickable:hover { background-color: #fde8d0; }
+
+/* Demo output (text readout) */
+.demo-output {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background-color: #f0ede9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  color: var(--text-muted);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+/* Parent div for propagation demo */
+.demo-parent {
+  background-color: #e8f4fd;
+  border: 2px dashed #74b9d8;
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  font-size: 0.78rem;
+  color: #2c6e8a;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Demo controls row */
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Demo label (for inputs inside controls) */
+.demo-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.demo-label input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+  width: 80px;
+}
+
+.toggle-label {
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Demo input (text input / select) */
+.demo-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.demo-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(212,98,10,0.15);
+}
+
+/* Demo link */
+.demo-link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  display: inline-block;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color var(--transition), transform 0.1s;
+  background-color: var(--text);
+  color: var(--bg);
+  white-space: nowrap;
+}
+
+.btn:hover  { background-color: #333; }
+.btn:active { transform: scale(0.97); }
+
+.btn-reset {
+  background-color: #e8e4df;
+  color: var(--text);
+}
+.btn-reset:hover { background-color: var(--border); }
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover { background-color: #a93226; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: var(--text);
+  color: rgba(245,242,238,0.5);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .methods-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    padding: 3rem 1.5rem 2.5rem;
+  }
+
+  main {
+    padding: 2rem 1rem;
+  }
+
+  .section-label {
+    font-size: 3.5rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .method-name {
+    font-size: 0.82rem;
+  }
+
+  .method-syntax code {
+    font-size: 0.68rem;
+  }
+
+  .btn {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .demo-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Utility: output state colors ---------- */
+.output-true  { color: var(--success); }
+.output-false { color: var(--danger); }
+.output-info  { color: var(--accent); }

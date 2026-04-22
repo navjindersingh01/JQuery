@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jQuery Methods — Interactive Reference</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google Fonts: Syne (display) + JetBrains Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- jQuery CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-tag">Interactive Tutorial</div>
+      <h1>jQuery <span class="accent">Methods</span></h1>
+      <p class="header-sub">Click every button. Watch what happens. Learn by doing.</p>
+      <nav class="toc">
+        <a href="#effects-section">⚡ Effects</a>
+        <a href="#events-section">🎯 Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========================================
+         SECTION 1: EFFECTS
+    ======================================== -->
+    <section id="effects-section" class="section">
+      <div class="section-label">01</div>
+      <h2 class="section-title">Effects</h2>
+      <p class="section-intro">jQuery effects let you animate, show, hide, and queue transitions on DOM elements. Each demo below is live — interact with it to see the method in action.</p>
+
+      <div class="methods-grid">
+
+        <!-- animate() -->
+        <div class="method-card" id="card-animate">
+          <div class="method-header">
+            <span class="method-name">animate()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).animate(properties, duration, easing, callback)</code></div>
+          <p class="method-desc">Performs a custom animation by gradually changing one or more CSS properties of an element. Only numeric CSS properties can be animated (e.g., <code>width</code>, <code>opacity</code>, <code>left</code>).</p>
+          <div class="demo-area">
+            <div class="demo-box" id="animate-box">Animate me!</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-animate">▶ Run animate()</button>
+              <button class="btn btn-reset" id="btn-animate-reset">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- clearQueue() -->
+        <div class="method-card" id="card-clearQueue">
+          <div class="method-header">
+            <span class="method-name">clearQueue()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).clearQueue(queueName)</code></div>
+          <p class="method-desc">Removes all remaining queued functions from the animation queue. The current animation is not stopped — only the pending ones are cleared.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="clearqueue-box">Queue demo</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-queue-many">▶ Queue 3 Anims</button>
+              <button class="btn btn-danger" id="btn-clearqueue">✕ clearQueue()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- delay() -->
+        <div class="method-card" id="card-delay">
+          <div class="method-header">
+            <span class="method-name">delay()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).delay(duration, queueName)</code></div>
+          <p class="method-desc">Sets a timer to delay the next item in the queue. Useful for pausing between chained effects like <code>fadeOut().delay(1000).fadeIn()</code>.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="delay-box">Delayed fade</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-delay">▶ fadeOut → delay(1s) → fadeIn()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- dequeue() -->
+        <div class="method-card" id="card-dequeue">
+          <div class="method-header">
+            <span class="method-name">dequeue()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).dequeue(queueName)</code></div>
+          <p class="method-desc">Executes the next function in the queue for the matched elements. Used alongside <code>queue()</code> to manually manage animation sequences.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="dequeue-box">Waiting...</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-queue-fn">1. Add to Queue</button>
+              <button class="btn" id="btn-dequeue">2. dequeue()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- fadeIn() -->
+        <div class="method-card" id="card-fadeIn">
+          <div class="method-header">
+            <span class="method-name">fadeIn()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).fadeIn(duration, easing, callback)</code></div>
+          <p class="method-desc">Fades in a hidden element by animating its <code>opacity</code> from 0 to 1. The element must be hidden (display:none) for this to work visibly.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="fadein-box" style="display:none;">I faded in!</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-fadein">▶ fadeIn()</button>
+              <button class="btn btn-reset" id="btn-fadein-reset">↺ Hide again</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- fadeOut() -->
+        <div class="method-card" id="card-fadeOut">
+          <div class="method-header">
+            <span class="method-name">fadeOut()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).fadeOut(duration, easing, callback)</code></div>
+          <p class="method-desc">Fades out a visible element by animating its <code>opacity</code> from 1 to 0, then sets <code>display: none</code>. The opposite of <code>fadeIn()</code>.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="fadeout-box">I'll fade out!</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-fadeout">▶ fadeOut()</button>
+              <button class="btn btn-reset" id="btn-fadeout-reset">↺ Show again</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- fadeTo() -->
+        <div class="method-card" id="card-fadeTo">
+          <div class="method-header">
+            <span class="method-name">fadeTo()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).fadeTo(duration, opacity, easing, callback)</code></div>
+          <p class="method-desc">Fades an element to a <em>specific</em> opacity level (0–1). Unlike <code>fadeOut()</code>, the element stays visible and in the flow even at opacity 0.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="fadeto-box">Opacity target</div>
+            <div class="demo-controls">
+              <label class="demo-label">Target opacity:
+                <input type="range" id="fadeto-range" min="0" max="1" step="0.1" value="0.3" />
+                <span id="fadeto-val">0.3</span>
+              </label>
+              <button class="btn" id="btn-fadeto">▶ fadeTo()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- fadeToggle() -->
+        <div class="method-card" id="card-fadeToggle">
+          <div class="method-header">
+            <span class="method-name">fadeToggle()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).fadeToggle(duration, easing, callback)</code></div>
+          <p class="method-desc">Toggles the visibility of an element by fading it in or out. If visible → fades out; if hidden → fades in. Click repeatedly to see it switch.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="fadetoggle-box">Toggle me!</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-fadetoggle">▶ fadeToggle()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- finish() -->
+        <div class="method-card" id="card-finish">
+          <div class="method-header">
+            <span class="method-name">finish()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).finish(queueName)</code></div>
+          <p class="method-desc">Stops all currently-running and queued animations, and jumps the element immediately to its <em>final</em> state. Clears the entire queue instantly.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="finish-box">Finish me fast</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-start-slow">▶ Start slow animation</button>
+              <button class="btn btn-danger" id="btn-finish">⚡ finish()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- hide() -->
+        <div class="method-card" id="card-hide">
+          <div class="method-header">
+            <span class="method-name">hide()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).hide(duration, easing, callback)</code></div>
+          <p class="method-desc">Hides matched elements. Without arguments it's instant (<code>display:none</code>). With a duration it animates width, height, and opacity simultaneously.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="hide-box">Hide me!</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-hide">▶ hide("slow")</button>
+              <button class="btn btn-reset" id="btn-hide-reset">↺ Show again</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- queue() -->
+        <div class="method-card" id="card-queue">
+          <div class="method-header">
+            <span class="method-name">queue()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).queue(queueName, newQueue)</code></div>
+          <p class="method-desc">Gets or sets the queue of functions to be executed on a matched element. Use it to inspect how many animations are pending, or to inject custom steps.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="queue-box">Queue inspector</div>
+            <div class="demo-output" id="queue-output">Queue length: 0</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-add-queue">▶ Add 3 animations</button>
+              <button class="btn" id="btn-check-queue">🔍 Check queue()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- show() -->
+        <div class="method-card" id="card-show">
+          <div class="method-header">
+            <span class="method-name">show()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).show(duration, easing, callback)</code></div>
+          <p class="method-desc">Shows hidden elements. The opposite of <code>hide()</code>. Without arguments it sets <code>display</code> back instantly; with a duration it animates into view.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="show-box" style="display:none;">I appeared!</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-show">▶ show("slow")</button>
+              <button class="btn btn-reset" id="btn-show-reset">↺ Hide again</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- slideUp() -->
+        <div class="method-card" id="card-slideUp">
+          <div class="method-header">
+            <span class="method-name">slideUp()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).slideUp(duration, easing, callback)</code></div>
+          <p class="method-desc">Hides an element by sliding it upward — animating its height to 0. Often used for collapsible panels and menus. Pair with <code>slideDown()</code> to reopen.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="slideup-box">Slide me up!</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-slideup">▶ slideUp()</button>
+              <button class="btn btn-reset" id="btn-slideup-reset">↺ slideDown()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- stop() -->
+        <div class="method-card" id="card-stop">
+          <div class="method-header">
+            <span class="method-name">stop()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).stop(clearQueue, jumpToEnd)</code></div>
+          <p class="method-desc">Stops the currently-running animation on the matched element. <code>clearQueue</code> removes pending animations; <code>jumpToEnd</code> completes the current one instantly.</p>
+          <div class="demo-area">
+            <div class="demo-box" id="stop-box">Stop me mid-way</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-start-anim">▶ Start long animation</button>
+              <button class="btn btn-danger" id="btn-stop">■ stop()</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- toggle() -->
+        <div class="method-card" id="card-toggle">
+          <div class="method-header">
+            <span class="method-name">toggle()</span>
+            <span class="method-type">Effect</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).toggle(duration, easing, callback)</code></div>
+          <p class="method-desc">Toggles the visibility of elements using the same animation as <code>show()</code>/<code>hide()</code>. If visible → hides; if hidden → shows. Click repeatedly!</p>
+          <div class="demo-area">
+            <div class="demo-box" id="toggle-box">Toggle me!</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-toggle">▶ toggle()</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /methods-grid -->
+    </section>
+
+
+    <!-- ========================================
+         SECTION 2: EVENTS
+    ======================================== -->
+    <section id="events-section" class="section">
+      <div class="section-label">02</div>
+      <h2 class="section-title">Events</h2>
+      <p class="section-intro">jQuery event methods attach handlers to user interactions (clicks, keypresses, focus changes) and give you fine-grained control over how events propagate through the DOM.</p>
+
+      <div class="methods-grid">
+
+        <!-- bind() -->
+        <div class="method-card" id="card-bind">
+          <div class="method-header">
+            <span class="method-name">bind()</span>
+            <span class="method-type">Event</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).bind(eventType, eventData, handler)</code></div>
+          <p class="method-desc">Attaches one or more event handlers to matched elements. <strong>Note:</strong> <code>bind()</code> is deprecated in jQuery 3. Prefer <code>.on()</code> for new code — but understanding bind helps you read older code.</p>
+          <div class="demo-area">
+            <div class="demo-box clickable" id="bind-box">Click me (bind)</div>
+            <div class="demo-output" id="bind-output">Waiting for click…</div>
+            <div class="demo-controls">
+              <button class="btn" id="btn-bind">▶ Attach bind() handler</button>
+              <button class="btn btn-reset" id="btn-unbind">✕ Detach handler</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- blur() -->
+        <div class="method-card" id="card-blur">
+          <div class="method-header">
+            <span class="method-name">blur()</span>
+            <span class="method-type">Event</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).blur(handler)  /  $(selector).blur()</code></div>
+          <p class="method-desc">Binds a handler to the <code>blur</code> event (fires when an element loses focus), or triggers it. Useful for form validation that runs after a user leaves a field.</p>
+          <div class="demo-area">
+            <input type="text" class="demo-input" id="blur-input" placeholder="Click here, then click away…" />
+            <div class="demo-output" id="blur-output">Focus status: —</div>
+          </div>
+        </div>
+
+        <!-- change() -->
+        <div class="method-card" id="card-change">
+          <div class="method-header">
+            <span class="method-name">change()</span>
+            <span class="method-type">Event</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).change(handler)</code></div>
+          <p class="method-desc">Binds a handler to the <code>change</code> event. Fires when the value of an <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, or <code>&lt;textarea&gt;</code> changes and the element loses focus.</p>
+          <div class="demo-area">
+            <select class="demo-input" id="change-select">
+              <option value="">— Choose a color —</option>
+              <option value="#ff6b6b">Coral Red</option>
+              <option value="#4ecdc4">Teal</option>
+              <option value="#ffe66d">Sunny Yellow</option>
+              <option value="#a29bfe">Lavender</option>
+            </select>
+            <div class="demo-output" id="change-output">No selection yet…</div>
+          </div>
+        </div>
+
+        <!-- click() -->
+        <div class="method-card" id="card-click">
+          <div class="method-header">
+            <span class="method-name">click()</span>
+            <span class="method-type">Event</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).click(handler)  /  $(selector).click()</code></div>
+          <p class="method-desc">Binds a handler to the <code>click</code> event, or triggers it programmatically. The most-used jQuery event — fires when the user clicks on an element.</p>
+          <div class="demo-area">
+            <div class="demo-box clickable" id="click-box">Click me!</div>
+            <div class="demo-output" id="click-output">Click count: 0</div>
+          </div>
+        </div>
+
+        <!-- dblclick() -->
+        <div class="method-card" id="card-dblclick">
+          <div class="method-header">
+            <span class="method-name">dblclick()</span>
+            <span class="method-type">Event</span>
+          </div>
+          <div class="method-syntax"><code>$(selector).dblclick(handler)</code></div>
+          <p class="method-desc">Binds a handler to the <code>dblclick</code> event, which fires when the user double-clicks an element. Distinct from <code>click()</code> — a double-click fires both events.</p>
+          <div class="demo-area">
+            <div class="demo-box clickable" id="dblclick-box">Double-click me!</div>
+            <div class="demo-output" id="dblclick-output">Double-click count: 0</div>
+          </div>
+        </div>
+
+        <!-- event.isDefaultPrevented() -->
+        <div class="method-card" id="card-isDefaultPrevented">
+          <div class="method-header">
+            <span class="method-name">event.isDefaultPrevented()</span>
+            <span class="method-type">Event</span>
+          </div>
+          <div class="method-syntax"><code>event.isDefaultPrevented()</code></div>
+          <p class="method-desc">Returns <code>true</code> if <code>event.preventDefault()</code> was called on this event object. Useful for checking whether the default browser action (e.g., link navigation, form submit) was suppressed.</p>
+          <div class="demo-area">
+            <a href="https://example.com" class="demo-link" id="prevent-link">Click me (a link)</a>
+            <div class="demo-output" id="prevent-output">isDefaultPrevented(): —</div>
+            <div class="demo-controls">
+              <label class="demo-label toggle-label">
+                <input type="checkbox" id="prevent-toggle" /> Prevent default?
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- event.isImmediatePropagationStopped() -->
+        <div class="method-card" id="card-isImmediatePropagationStopped">
+          <div class="method-header">
+            <span class="method-name">event.isImmediatePropagationStopped()</span>
+            <span class="method-type">Event</span>
+          </div>
+          <div class="method-syntax"><code>event.isImmediatePropagationStopped()</code></div>
+          <p class="method-desc">Returns <code>true</code> if <code>event.stopImmediatePropagation()</code> was called. This prevents other handlers on the <em>same</em> element from running, as well as stopping bubbling.</p>
+          <div class="demo-area">
+            <div class="demo-box clickable" id="immediate-box">Click me</div>
+            <div class="demo-output" id="immediate-output">isImmediatePropagationStopped(): —</div>
+            <div class="demo-controls">
+              <label class="demo-label toggle-label">
+                <input type="checkbox" id="immediate-toggle" /> stopImmediatePropagation?
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- event.isPropagationStopped() -->
+        <div class="method-card" id="card-isPropagationStopped">
+          <div class="method-header">
+            <span class="method-name">event.isPropagationStopped()</span>
+            <span class="method-type">Event</span>
+          </div>
+          <div class="method-syntax"><code>event.isPropagationStopped()</code></div>
+          <p class="method-desc">Returns <code>true</code> if <code>event.stopPropagation()</code> was called. Stops the event from bubbling up to parent elements. Check the parent div below to see whether it received the event.</p>
+          <div class="demo-area">
+            <div class="demo-parent" id="propagation-parent">
+              Parent div (listens for clicks)
+              <div class="demo-box clickable" id="propagation-child">Child — click me</div>
+            </div>
+            <div class="demo-output" id="propagation-output">isPropagationStopped(): —</div>
+            <div class="demo-controls">
+              <label class="demo-label toggle-label">
+                <input type="checkbox" id="propagation-toggle" /> stopPropagation on child?
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /methods-grid -->
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>Built with jQuery 3.5.1 · Learn by doing · No frameworks harmed</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
